@@ -135,7 +135,7 @@ catalog:
   pkg-types: ^2.4.0
   playwright: ^1.66.1
   pnpm: ^12.31.0
-  pohon-ui: 2.9.0
+  pohon-ui: 2.10.0
   publint: ^0.3.25
   qs: ^6.17.2
   rimraf: ^6.1.7
