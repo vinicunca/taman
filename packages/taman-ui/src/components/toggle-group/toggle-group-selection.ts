@@ -14,7 +14,7 @@ import type {
 
 export function toToggleGroupSelection(
   { value, multiple }:
-  { value: TamanToggleGroupModel; multiple: boolean },
+    { value: TamanToggleGroupModel; multiple: boolean },
 ): Array<TamanToggleGroupValue> {
   if (!Array.isArray(value)) {
     return value === undefined
@@ -31,13 +31,13 @@ export function toToggleGroupSelection(
 
 export function toggleGroupSelection(
   { selection, value, allowClear, maxCount, multiple }:
-  {
-    selection: Array<TamanToggleGroupValue>;
-    value: TamanToggleGroupValue;
-    allowClear: boolean;
-    maxCount: number;
-    multiple: boolean;
-  },
+    {
+      selection: Array<TamanToggleGroupValue>;
+      value: TamanToggleGroupValue;
+      allowClear: boolean;
+      maxCount: number;
+      multiple: boolean;
+    },
 ): Array<TamanToggleGroupValue> {
   const isChecked = selection.includes(value);
 

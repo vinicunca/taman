@@ -183,8 +183,7 @@ const hasInvalidHiddenField = computed(() => {
         && (errorFieldName === fieldName
           || errorFieldName.startsWith(`${fieldName}.`)
           || errorFieldName.startsWith(`${fieldName}[`)),
-    ),
-  );
+    ));
 });
 
 watch(hasInvalidHiddenField, (invalid) => {

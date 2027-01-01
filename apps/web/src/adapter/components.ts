@@ -12,43 +12,43 @@ export interface ComponentPropsMap extends BuiltInFormComponentPropsMap {
   SelectFetch: AppFetchComponentSharedProps;
 }
 
-export type LegacyComponentType
-  = | 'ApiCascader'
-    | 'ApiSelect'
-    | 'ApiTreeSelect'
-    | 'AutoComplete'
-    | 'Cascader'
-    | 'CollapsibleParams'
-    | 'DatePicker'
-    | 'DefaultButton'
-    | 'Divider'
-    | 'IconPicker'
-    | 'InputNumber'
-    | 'InputPassword'
-    | 'Mentions'
-    | 'PrimaryButton'
-    | 'Radio'
-    | 'RadioGroup'
-    | 'RangePicker'
-    | 'Rate'
-    | 'RichEditor'
-    | 'Select'
-    | 'Space'
-    | 'Switch'
-    | 'Textarea'
-    | 'TimePicker'
-    | 'TreeSelect'
-    | 'Upload';
+export type LegacyComponentType =
+  | 'ApiCascader'
+  | 'ApiSelect'
+  | 'ApiTreeSelect'
+  | 'AutoComplete'
+  | 'Cascader'
+  | 'CollapsibleParams'
+  | 'DatePicker'
+  | 'DefaultButton'
+  | 'Divider'
+  | 'IconPicker'
+  | 'InputNumber'
+  | 'InputPassword'
+  | 'Mentions'
+  | 'PrimaryButton'
+  | 'Radio'
+  | 'RadioGroup'
+  | 'RangePicker'
+  | 'Rate'
+  | 'RichEditor'
+  | 'Select'
+  | 'Space'
+  | 'Switch'
+  | 'Textarea'
+  | 'TimePicker'
+  | 'TreeSelect'
+  | 'Upload';
 
 export type ComponentType = keyof ComponentPropsMap | LegacyComponentType;
 
 function withDefaultPlaceholder(
   { component, type, componentProps }:
-  {
-    component: Component;
-    type: 'input' | 'select';
-    componentProps?: Record<string, any>;
-  },
+    {
+      component: Component;
+      type: 'input' | 'select';
+      componentProps?: Record<string, any>;
+    },
 ) {
   return defineComponent({
     name: component.name,

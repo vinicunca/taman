@@ -24,8 +24,7 @@ export const useSessionStore = defineStore('auth-session', () => {
   const roles = computed(() =>
     (user.value?.role
       ? [user.value.role]
-      : []) as Array<AuthRoleNames>,
-  );
+      : []) as Array<AuthRoleNames>);
 
   const isLoggingIn = ref(false);
 

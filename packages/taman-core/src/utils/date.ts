@@ -8,17 +8,17 @@ import {
 
 type FormatDate = Date | number | string;
 
-type Format
-  = | 'HH'
-    | 'HH:mm'
-    | 'HH:mm:ss'
-    | 'YYYY'
-    | 'YYYY-MM'
-    | 'YYYY-MM-DD'
-    | 'YYYY-MM-DD HH'
-    | 'YYYY-MM-DD HH:mm'
-    | 'YYYY-MM-DD HH:mm:ss'
-    | (string & {});
+type Format =
+  | 'HH'
+  | 'HH:mm'
+  | 'HH:mm:ss'
+  | 'YYYY'
+  | 'YYYY-MM'
+  | 'YYYY-MM-DD'
+  | 'YYYY-MM-DD HH'
+  | 'YYYY-MM-DD HH:mm'
+  | 'YYYY-MM-DD HH:mm:ss'
+  | (string & {});
 
 export interface TimezoneOption {
   label: string;

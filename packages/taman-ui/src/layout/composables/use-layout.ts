@@ -6,8 +6,7 @@ import { computed } from 'vue';
 
 export function useLayout(props: TamanLayoutProps) {
   const currentLayout = computed(() =>
-    props.isMobile ? 'sidebar-nav' : (props.layout as TamanLayoutType),
-  );
+    props.isMobile ? 'sidebar-nav' : (props.layout as TamanLayoutType));
 
   /**
    * Full-screen content without sidebar, footer, header, or tab bar

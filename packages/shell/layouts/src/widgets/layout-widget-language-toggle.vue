@@ -18,8 +18,7 @@ const items = computed<Array<DropdownMenuItem>>(() => {
       type: 'checkbox',
       checked: lang.value === preferences.app.locale,
       onUpdateChecked: () => handleUpdate(lang.value),
-    }),
-  );
+    }));
 });
 
 async function handleUpdate(value: string | undefined) {

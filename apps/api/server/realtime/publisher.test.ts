@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { MemoryPublisher } from '@orpc/experimental-publisher/memory';
+import { MemoryPublisher } from '@orpc/publisher/memory';
 import { describe, expect, it } from 'vitest';
 import { getTodoPublisher } from './publisher.ts';
 

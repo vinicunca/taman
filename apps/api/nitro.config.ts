@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'nitro';
 
 /** @keep-sorted */
@@ -41,6 +42,22 @@ export default defineConfig({
     '#errors/error.validation',
     '#errors/error.db',
     '#errors/error.handler',
+  ],
+
+  modules: [
+    {
+      name: 'cloudflare-exports',
+      // Nitro re-exports the server entry's named exports (our Durable Object class) from the Worker.
+      // Cloudflare builds only: the file imports `cloudflare:workers`, which Node and `nitro dev` can't load.
+      setup(nitro) {
+        if (nitro.options.preset.startsWith('cloudflare')) {
+          nitro.options.serverEntry = {
+            format: 'web',
+            handler: fileURLToPath(new URL('./exports.cloudflare.ts', import.meta.url)),
+          };
+        }
+      },
+    },
   ],
 
   runtimeConfig: {

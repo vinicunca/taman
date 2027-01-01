@@ -1,13 +1,13 @@
 import type { Component, CSSProperties, HTMLAttributes } from 'vue';
 
-export type TamanDescriptionsBreakpoint
-  = | 'lg'
-    | 'md'
-    | 'sm'
-    | 'xl'
-    | 'xs'
-    | 'xxl'
-    | 'xxxl';
+export type TamanDescriptionsBreakpoint =
+  | 'lg'
+  | 'md'
+  | 'sm'
+  | 'xl'
+  | 'xs'
+  | 'xxl'
+  | 'xxxl';
 
 export type TamanScreenMap = Partial<Record<TamanDescriptionsBreakpoint, boolean>>;
 
@@ -15,15 +15,15 @@ export type TamanDescriptionsLayout = 'horizontal' | 'vertical';
 export type TamanDescriptionsSize = 'large' | 'middle' | 'small';
 
 /** Number of columns; can be a fixed number or configured based on breakpoints. */
-export type TamanDescriptionsColumn
-  = | number
-    | Partial<Record<TamanDescriptionsBreakpoint, number>>;
+export type TamanDescriptionsColumn =
+  | number
+  | Partial<Record<TamanDescriptionsBreakpoint, number>>;
 
 /** Single item span; supports fixed number, 'filled' (fills remaining space on current row) or configured based on breakpoints. */
-export type TamanDescriptionsItemSpan
-  = | 'filled'
-    | number
-    | Partial<Record<TamanDescriptionsBreakpoint, number>>;
+export type TamanDescriptionsItemSpan =
+  | 'filled'
+  | number
+  | Partial<Record<TamanDescriptionsBreakpoint, number>>;
 
 /** Renderable content: string/number/render function/component. */
 export type TamanDescriptionsRenderNode = (() => any) | Component | number | string;

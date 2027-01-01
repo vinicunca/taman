@@ -29,8 +29,8 @@ const ctx: TamanContext = {
 
 const client = createRpcClient<ContractClient<TamanContract>>({
   url: `http://api.test${RPC_PREFIX}`,
-  fetch: async (request, init) => {
-    const { response } = await rpcHandler.handle(new Request(request, init), {
+  fetch: async (url, init) => {
+    const { response } = await rpcHandler.handle(new Request(url, init), {
       prefix: RPC_PREFIX,
       context: { event: {} as H3Event },
     });

@@ -79,3 +79,16 @@ describe('router auth guard', () => {
     await expect(invoke()).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
   });
 });
+
+describe('router base middleware', () => {
+  it('handles an unexpected error once', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.mocked(resolveContext).mockRejectedValue(new Error('boom'));
+
+    await expect(call(router.menu.all, undefined, {
+      context: { event },
+    })).rejects.toThrow();
+    expect(log).toHaveBeenCalledTimes(1);
+    log.mockRestore();
+  });
+});

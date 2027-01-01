@@ -164,9 +164,7 @@ export function useFormRuntime<TValues extends FormValues>(
   const isAnyFieldValidating = computed(() => pendingAsyncValidations.value > 0);
   const isAnyNativeFieldValidating = computed(() =>
     Object.values(fieldMeta.value).some((meta) =>
-      Boolean((meta as { isValidating?: boolean }).isValidating),
-    ),
-  );
+      Boolean((meta as { isValidating?: boolean }).isValidating)));
 
   function onFieldValidatingChange(fieldName: string, delta: -1 | 1) {
     pendingAsyncValidations.value += delta;
@@ -245,8 +243,7 @@ export function useFormRuntime<TValues extends FormValues>(
 
   function useFieldError(fieldName: string) {
     const schemaError = rawForm.useSelector((formState) =>
-      normalizeFieldMetaError(Reflect.get(formState.fieldMeta, fieldName)),
-    );
+      normalizeFieldMetaError(Reflect.get(formState.fieldMeta, fieldName)));
     return schemaError;
   }
 
@@ -259,8 +256,7 @@ export function useFormRuntime<TValues extends FormValues>(
           | { isValidating?: boolean }
           | undefined
         )?.isValidating,
-      ),
-    );
+      ));
   }
 
   function useFieldValue<TFieldName extends FormFieldName<TValues>>(
@@ -279,8 +275,7 @@ export function useFormRuntime<TValues extends FormValues>(
     fieldNames: ReadonlyArray<TFieldName>,
   ) {
     const selectedValues = fieldNames.map((fieldName) =>
-      useFieldValue(fieldName),
-    );
+      useFieldValue(fieldName));
     return computed(() => selectedValues.map((value) => value.value));
   }
 

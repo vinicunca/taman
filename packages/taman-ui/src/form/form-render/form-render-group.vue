@@ -45,8 +45,7 @@ const hasInvalidField = computed(() => {
         && (errorFieldName === fieldName
           || errorFieldName.startsWith(`${fieldName}.`)
           || errorFieldName.startsWith(`${fieldName}[`)),
-    ),
-  );
+    ));
 });
 
 watch(hasInvalidField, (invalid) => {

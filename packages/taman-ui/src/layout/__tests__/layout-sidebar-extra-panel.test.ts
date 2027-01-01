@@ -75,8 +75,7 @@ function getExtraPanelWidth(): number {
   const panel = [
     ...document.querySelectorAll('aside > div'),
   ].find((el) =>
-    el.classList.contains('fixed'),
-  );
+    el.classList.contains('fixed'));
   if (!panel) {
     throw new TypeError('extra panel not rendered');
   }

@@ -18,8 +18,7 @@ export const menuRecordSchema: z.ZodType<MenuRecord> = z.lazy(() =>
     redirect: z.string().optional(),
     meta: z.record(z.string(), z.unknown()).optional(),
     children: z.array(menuRecordSchema).optional(),
-  }),
-);
+  }));
 
 export const menuContract = {
   all: oc.output(z.array(menuRecordSchema)),

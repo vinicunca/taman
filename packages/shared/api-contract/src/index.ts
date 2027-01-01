@@ -1,7 +1,7 @@
 import type {
-  ContractRouterClient,
-  InferContractRouterInputs,
-  InferContractRouterOutputs,
+  InferRouterContractInputs,
+  InferRouterContractOutputs,
+  RouterContractClient,
 } from '@orpc/contract';
 import { menuContract } from './menu/menu.contract';
 import { todoContract } from './todo/todo.contract';
@@ -12,11 +12,11 @@ export const contract = {
 };
 
 export type TamanContract = typeof contract;
-export type TamanInputs = InferContractRouterInputs<TamanContract>;
-export type TamanOutputs = InferContractRouterOutputs<TamanContract>;
+export type TamanInputs = InferRouterContractInputs<TamanContract>;
+export type TamanOutputs = InferRouterContractOutputs<TamanContract>;
 /** `TClientContext` is the client's per-call context (e.g. retry options); same shape as oRPC's `ClientContext`. */
 export type TamanClient<TClientContext extends Record<PropertyKey, any> = Record<never, never>>
-  = ContractRouterClient<TamanContract, TClientContext>;
+  = RouterContractClient<TamanContract, TClientContext>;
 
 export * from './menu/menu.contract';
 export * from './shared/errors';

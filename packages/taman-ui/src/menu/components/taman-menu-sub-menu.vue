@@ -175,8 +175,7 @@ function handleMouseleave(deepDispatch = false) {
 const menuIcon = computed(() =>
   active.value
     ? props.activeIcon || props.icon
-    : props.icon,
-);
+    : props.icon);
 
 const item = reactive({
   active,

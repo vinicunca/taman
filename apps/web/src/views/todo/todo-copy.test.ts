@@ -53,8 +53,7 @@ describe('todo reference feature copy', () => {
       Object.values(sources).flatMap((source) =>
         [
           ...source.matchAll(/\$t\(\s*'todo\.([\w.]+)'/g),
-        ].map((match) => match[1]!),
-      ),
+        ].map((match) => match[1]!)),
     );
     const missing = [...keys].flatMap((key) => [
       ...(hasKey(enTodo, key)

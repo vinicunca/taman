@@ -99,8 +99,7 @@ describe('zod v4 schema helpers', () => {
     ).toEqual({ email: '' });
     expect(
       warn.mock.calls.filter(([message]) =>
-        String(message).includes('Unhandled type'),
-      ),
+        String(message).includes('Unhandled type')),
     ).toEqual([]);
   });
 });

@@ -1,7 +1,7 @@
-import type { Publisher } from '@orpc/experimental-publisher';
-import type { DurablePublisher } from '@orpc/experimental-publisher-durable-object';
+import type { DurablePublisher } from '@orpc/cloudflare';
+import type { Publisher } from '@orpc/publisher';
 import type { TodoEvent } from '@taman/api-contract';
-import { MemoryPublisher } from '@orpc/experimental-publisher/memory';
+import { MemoryPublisher } from '@orpc/publisher/memory';
 
 export type TodoPublisher = Publisher<Record<string, TodoEvent>>;
 
@@ -26,7 +26,7 @@ let publisherPromise: Promise<TodoPublisher> | undefined;
  *   channel relays events between Worker isolates.
  * - `nitro dev` / Node: `MemoryPublisher`, which only fans out in-process.
  *
- * `@orpc/experimental-publisher-durable-object` imports `cloudflare:workers`, so it is loaded lazily and
+ * `@orpc/cloudflare` imports `cloudflare:workers`, so it is loaded lazily and
  * never evaluated under Node.
  *
  * Every Workers request context passes `cloudflareEnv(event)` here, so the first call
@@ -39,11 +39,11 @@ export function getTodoPublisher(env?: TodoPublisherEnv): Promise<TodoPublisher>
 
 async function createTodoPublisher(env?: TodoPublisherEnv): Promise<TodoPublisher> {
   if (env?.TODO_PUBLISHER) {
-    const { DurablePublisher } = await import('@orpc/experimental-publisher-durable-object');
+    const { DurablePublisher } = await import('@orpc/cloudflare');
     return new DurablePublisher<Record<string, TodoEvent>>(env.TODO_PUBLISHER);
   }
 
   return new MemoryPublisher<Record<string, TodoEvent>>({
-    resumeRetentionSeconds: 300,
+    resume: { ttl: 300_000 },
   });
 }

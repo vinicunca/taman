@@ -7,8 +7,8 @@
   },
   "scripts": {},
   "dependencies": {
-    "@orpc/experimental-publisher": "catalog:",
-    "@orpc/experimental-publisher-durable-object": "catalog:",
+    "@orpc/cloudflare": "catalog:",
+    "@orpc/publisher": "catalog:",
     "@orpc/server": "catalog:",
     "@taman/api-contract": "workspace:*",
     "@taman/constants": "workspace:*",

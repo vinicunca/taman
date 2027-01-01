@@ -28,9 +28,9 @@ export interface FormCodec<
   encode: (values: Readonly<TFormValues>) => TSubmitValues;
 }
 
-export type FormFieldName<TValues extends FormValues = FormValues>
-  = | Extract<keyof TValues, string>
-    | (Record<never, never> & string);
+export type FormFieldName<TValues extends FormValues = FormValues> =
+  | Extract<keyof TValues, string>
+  | (Record<never, never> & string);
 
 export type FormFieldValue<
   TValues extends FormValues,
@@ -39,24 +39,24 @@ export type FormFieldValue<
 
 export type { BuiltInFormComponentPropsMap, BuiltInFormComponentType } from './form.built-ins';
 
-export type FormBaseComponentType
-  = | BuiltInFormComponentType
-    | (Record<never, never> & string);
+export type FormBaseComponentType =
+  | BuiltInFormComponentType
+  | (Record<never, never> & string);
 
 type Breakpoints = '2xl:' | '3xl:' | '' | 'lg:' | 'md:' | 'sm:' | 'xl:';
 
 type GridCols = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
 
-type WrapperClassType
-  = | `${Breakpoints}grid-cols-${GridCols}`
-    | (Record<never, never> & string);
+type WrapperClassType =
+  | `${Breakpoints}grid-cols-${GridCols}`
+  | (Record<never, never> & string);
 
-export type FormItemClassType
-  = | `${Breakpoints}cols-end-${'auto' | GridCols}`
-    | `${Breakpoints}cols-span-${'auto' | 'full' | GridCols}`
-    | `${Breakpoints}cols-start-${'auto' | GridCols}`
-    | (Record<never, never> & string)
-    | WrapperClassType;
+export type FormItemClassType =
+  | `${Breakpoints}cols-end-${'auto' | GridCols}`
+  | `${Breakpoints}cols-span-${'auto' | 'full' | GridCols}`
+  | `${Breakpoints}cols-start-${'auto' | GridCols}`
+  | (Record<never, never> & string)
+  | WrapperClassType;
 
 export interface FormFieldOptions {
   asyncDebounceMs?: number;
@@ -110,12 +110,12 @@ export interface FormComponentField<
   'onUpdate:modelValue': (value: TValue) => void;
 }
 
-export type MaybeComponentPropKey
-  = | 'options'
-    | 'placeholder'
-    | 'title'
-    | keyof HtmlHTMLAttributes
-    | (Record<never, never> & string);
+export type MaybeComponentPropKey =
+  | 'options'
+  | 'placeholder'
+  | 'title'
+  | keyof HtmlHTMLAttributes
+  | (Record<never, never> & string);
 
 export type MaybeComponentProps = { [K in MaybeComponentPropKey]?: any };
 
@@ -208,12 +208,12 @@ export interface FormActions<TValues extends FormValues = FormValues> {
   readonly values: TValues;
 }
 
-type ReservedFormSlotName
-  = | 'default'
-    | 'expand-after'
-    | 'expand-before'
-    | 'reset-before'
-    | 'submit-before';
+type ReservedFormSlotName =
+  | 'default'
+  | 'expand-after'
+  | 'expand-before'
+  | 'reset-before'
+  | 'submit-before';
 
 type FormKnownFieldName<TValues extends FormValues>
   = string extends Extract<keyof TValues, string>
@@ -363,16 +363,16 @@ export interface FormSchemaContext<TValues extends FormValues = FormValues> {
 export type FormCustomRenderType = (() => Component | string) | string;
 
 // Dynamic rendering parameters
-type CustomParamsRenderType<TValues extends FormValues = FormValues>
-  = | ((ctx: FormSchemaContext<TValues>) => Component | string)
-    | string;
+type CustomParamsRenderType<TValues extends FormValues = FormValues> =
+  | ((ctx: FormSchemaContext<TValues>) => Component | string)
+  | string;
 
-export type FormSchemaRuleType
-  = | 'required'
-    | 'selectRequired'
-    | null
-    | (Record<never, never> & string)
-    | ZodType;
+export type FormSchemaRuleType =
+  | 'required'
+  | 'selectRequired'
+  | null
+  | (Record<never, never> & string)
+  | ZodType;
 
 interface FormItemDependenciesBase {
   /**
@@ -414,9 +414,9 @@ export interface FormItemDependenciesResolve<
 
 export type FormItemDependencies<TValues extends FormValues = FormValues> = FormItemDependenciesResolve<TValues>;
 
-type ComponentProps<TValues extends FormValues = FormValues>
-  = | ((ctx: FormSchemaContext<TValues>) => MaybeComponentProps)
-    | MaybeComponentProps;
+type ComponentProps<TValues extends FormValues = FormValues> =
+  | ((ctx: FormSchemaContext<TValues>) => MaybeComponentProps)
+  | MaybeComponentProps;
 
 export interface FormCommonConfig<TValues extends FormValues = FormValues> {
   /**
@@ -494,9 +494,9 @@ type RenderComponentContentType<TValues extends FormValues = FormValues> = (
   ctx: FormSchemaContext<TValues>,
 ) => Record<string, any>;
 
-type MappedComponentProps<P, TValues extends FormValues = FormValues>
-  = | ((ctx: FormSchemaContext<TValues>) => P & Record<string, any>)
-    | (P & Record<string, any>);
+type MappedComponentProps<P, TValues extends FormValues = FormValues> =
+  | ((ctx: FormSchemaContext<TValues>) => P & Record<string, any>)
+  | (P & Record<string, any>);
 
 interface FormSchemaBody<TValues extends FormValues = FormValues> extends Omit<
   FormCommonConfig<TValues>,
@@ -654,10 +654,10 @@ export type FormFieldSchema<
   T extends FormBaseComponentType = FormBaseComponentType,
   P extends Record<string, any> = Record<never, never>,
   TValues extends FormValues = FormValues,
->
-  = | FormArraySchema<T, P, TValues>
-    | FormSchemaDiscriminated<T, P, TValues>
-    | FormSchemaFallback<T, P, TValues>;
+> =
+  | FormArraySchema<T, P, TValues>
+  | FormSchemaDiscriminated<T, P, TValues>
+  | FormSchemaFallback<T, P, TValues>;
 
 /**
  * Form schema item: field or group, distinguished by `type`.

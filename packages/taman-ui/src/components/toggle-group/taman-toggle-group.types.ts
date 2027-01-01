@@ -2,10 +2,10 @@ import type { ToggleGroupItem, ToggleGroupProps } from 'pohon-ui';
 
 export type TamanToggleGroupValue = boolean | number | string;
 
-export type TamanToggleGroupModel
-  = | Array<TamanToggleGroupValue>
-    | TamanToggleGroupValue
-    | undefined;
+export type TamanToggleGroupModel =
+  | Array<TamanToggleGroupValue>
+  | TamanToggleGroupValue
+  | undefined;
 
 export interface TamanToggleGroupItem extends ToggleGroupItem {
   /**

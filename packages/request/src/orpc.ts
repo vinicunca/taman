@@ -1,15 +1,15 @@
 import type { NestedClient } from '@orpc/client';
-import type { ClientRetryPluginContext } from '@orpc/client/plugins';
-import type { AnyContractRouter, ContractRouterClient } from '@orpc/contract';
-import { createORPCClient, ORPCError } from '@orpc/client';
+import type { RetryLinkPluginContext } from '@orpc/client/plugins';
+import type { RouterContract, RouterContractClient } from '@orpc/contract';
+import { COMMON_ERROR_STATUSES, createORPCClient, ORPCError, ResponseError } from '@orpc/client';
 import { RPCLink } from '@orpc/client/fetch';
-import { ClientRetryPlugin } from '@orpc/client/plugins';
+import { RetryLinkPlugin } from '@orpc/client/plugins';
 
-export type RpcFetch = (request: Request, init?: RequestInit) => Promise<Response>;
-export type RpcClientContext = ClientRetryPluginContext;
+export type RpcFetch = (url: string, init: RequestInit) => Promise<Response>;
+export type RpcClientContext = RetryLinkPluginContext;
 
 /** Client type for a contract-first API: `ContractClient<typeof contract>`. */
-export type ContractClient<TContract extends AnyContractRouter> = ContractRouterClient<TContract, RpcClientContext>;
+export type ContractClient<TContract extends RouterContract> = RouterContractClient<TContract, RpcClientContext>;
 
 type HeaderRecord = Record<string, string>;
 
@@ -25,29 +25,69 @@ export interface RpcClientOptions {
 }
 
 /**
+ * HTTP status behind an error: the response's own, else the one its code maps
+ * to (errors raised inside an already open stream arrive without a response).
+ */
+function getErrorStatus(error: unknown): number | undefined {
+  const source = error instanceof ORPCError
+    ? error.cause
+    : error;
+
+  if (source instanceof ResponseError) {
+    return source.response.status;
+  }
+
+  return error instanceof ORPCError
+    ? (COMMON_ERROR_STATUSES as Record<string, number>)[error.code]
+    : undefined;
+}
+
+/**
  * Pass as `context` when consuming a stream: reconnects forever after network
  * drops and resumes from the last event id. A 5xx (proxy hiccup, Worker
  * restart) is retried too; a 4xx such as UNAUTHORIZED stops the stream.
  */
 export const LIVE_RETRY: RpcClientContext = {
   retry: Number.POSITIVE_INFINITY,
-  shouldRetry: ({ error }) => !(error instanceof ORPCError) || error.status >= 500,
+  shouldRetry: ({ error }) => {
+    const status = getErrorStatus(error);
+    return status === undefined || status < 400 || status >= 500;
+  },
 };
 
+/** oRPC takes the origin and the path separately. */
+function splitUrl(url: string): { origin?: string; path: `/${string}` } {
+  const scheme = url.indexOf('://');
+  const pathStart = url.indexOf('/', scheme === -1
+    ? 0
+    : scheme + 3);
+
+  if (pathStart === -1) {
+    return { origin: url, path: '/' };
+  }
+
+  return {
+    origin: url.slice(0, pathStart) || undefined,
+    path: `/${url.slice(pathStart + 1)}`,
+  };
+}
+
 export function createRpcClient<TClient extends NestedClient<RpcClientContext>>(options: RpcClientOptions): TClient {
-  const baseFetch: RpcFetch = options.fetch ?? ((request, init) => globalThis.fetch(request, init));
+  const baseFetch: RpcFetch = options.fetch ?? ((url, init) => globalThis.fetch(url, init));
   const { credentials } = options;
+  const { origin, path } = splitUrl(options.url);
 
   const link = new RPCLink<RpcClientContext>({
-    url: options.url,
+    origin,
+    url: path,
     headers: async () => (typeof options.headers === 'function'
       ? await options.headers()
       : options.headers ?? {}),
-    fetch: (request, init) => baseFetch(request, credentials
+    fetch: (url, init) => baseFetch(url, credentials
       ? { ...init, credentials }
       : init),
     plugins: [
-      new ClientRetryPlugin(),
+      new RetryLinkPlugin(),
     ],
   });
 

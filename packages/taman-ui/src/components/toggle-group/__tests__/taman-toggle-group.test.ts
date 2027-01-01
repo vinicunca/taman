@@ -70,8 +70,7 @@ vi.mock('pohon-ui/components/ToggleGroup.vue', () => ({
                   );
                 },
               },
-            ),
-          ),
+            )),
         );
     },
   }),

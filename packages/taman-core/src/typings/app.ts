@@ -1,11 +1,11 @@
-type TamanLayoutType
-  = | 'full-content'
-    | 'header-mixed-nav'
-    | 'header-nav'
-    | 'header-sidebar-nav'
-    | 'mixed-nav'
-    | 'sidebar-mixed-nav'
-    | 'sidebar-nav';
+type TamanLayoutType =
+  | 'full-content'
+  | 'header-mixed-nav'
+  | 'header-nav'
+  | 'header-sidebar-nav'
+  | 'mixed-nav'
+  | 'sidebar-mixed-nav'
+  | 'sidebar-nav';
 
 type TamanThemeModeType = 'auto' | 'dark' | 'light';
 
@@ -16,31 +16,31 @@ type TamanThemeModeType = 'auto' | 'dark' | 'light';
  * header - top bar
  * auto - automatic
  */
-type TamanPreferencesButtonPositionType
-  = | 'auto'
-    | 'fixed'
-    | 'header'
-    | 'user-dropdown';
+type TamanPreferencesButtonPositionType =
+  | 'auto'
+  | 'fixed'
+  | 'header'
+  | 'user-dropdown';
 
-type TamanBuiltinThemeType
-  = | 'custom'
-    | 'deep-blue'
-    | 'deep-green'
-    | 'default'
-    | 'gray'
-    | 'green'
-    | 'neutral'
-    | 'orange'
-    | 'pink'
-    | 'red'
-    | 'rose'
-    | 'sky-blue'
-    | 'slate'
-    | 'stone'
-    | 'violet'
-    | 'yellow'
-    | 'zinc'
-    | (Record<never, never> & string);
+type TamanBuiltinThemeType =
+  | 'custom'
+  | 'deep-blue'
+  | 'deep-green'
+  | 'default'
+  | 'gray'
+  | 'green'
+  | 'neutral'
+  | 'orange'
+  | 'pink'
+  | 'red'
+  | 'rose'
+  | 'sky-blue'
+  | 'slate'
+  | 'stone'
+  | 'violet'
+  | 'yellow'
+  | 'zinc'
+  | (Record<never, never> & string);
 
 type TamanContentCompactType = 'compact' | 'wide';
 

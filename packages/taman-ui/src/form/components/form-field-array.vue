@@ -335,13 +335,11 @@ function createRowContext(index: number): TamanFormFieldArrayRowContext {
 }
 
 const rowContexts = computed(() =>
-  Array.from({ length: arrayLength.value }, (_, index) => createRowContext(index)),
-);
+  Array.from({ length: arrayLength.value }, (_, index) => createRowContext(index)));
 
 // One computed per row, so `rowRemovable` re-runs only for the row that changed.
 const removableRows = computed(() =>
-  rowContexts.value.map((context) => computed(() => props.rowRemovable?.(context) ?? true)),
-);
+  rowContexts.value.map((context) => computed(() => props.rowRemovable?.(context) ?? true)));
 
 function rowSchemas(index: number) {
   return props.schema.map((col) =>
@@ -352,16 +350,14 @@ function rowSchemas(index: number) {
       globalCommonConfig: props.globalCommonConfig,
       index,
       rowContext: rowContexts.value[index],
-    }),
-  );
+    }));
 }
 
 // Field components are keyed by their path (`contacts[0].name`), so a field
 // moved to another index remounts under its new path: the form runtime binds
 // a field to its path once.
 const normalizedRowSchemas = computed(() =>
-  Array.from({ length: arrayLength.value }, (_, index) => rowSchemas(index)),
-);
+  Array.from({ length: arrayLength.value }, (_, index) => rowSchemas(index)));
 </script>
 
 <template>

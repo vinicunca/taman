@@ -151,8 +151,7 @@ function scopeDependencies(
 
   const triggerFields
     = dependencies.triggerFields?.map((fieldName) =>
-      scopeRowFieldName(rowPath, fieldName),
-    ) ?? [];
+      scopeRowFieldName(rowPath, fieldName)) ?? [];
   const resolve = dependencies.resolve;
 
   return {
@@ -255,8 +254,7 @@ export function getFormFieldSchemas<
   return schemas.flatMap((schema) =>
     isFormGroupSchema(schema)
       ? schema.children
-      : [schema],
-  );
+      : [schema]);
 }
 
 function setSchemaChildren<TSchema extends UpdatableFormSchemaLike>(

@@ -36,9 +36,9 @@ type AnyNormalFunction<T extends Array<any> = Array<any>, R = void> = (...arg: T
 /**
  * Function with arbitrary argument and return types
  */
-type AnyFunction<T extends Array<any> = Array<any>, R = void>
-  = | AnyNormalFunction<T, R>
-    | AnyPromiseFunction<T, R>;
+type AnyFunction<T extends Array<any> = Array<any>, R = void> =
+  | AnyNormalFunction<T, R>
+  | AnyPromiseFunction<T, R>;
 
 /**
  * T | null wrapper

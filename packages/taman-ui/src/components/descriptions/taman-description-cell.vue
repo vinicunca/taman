@@ -111,8 +111,7 @@ const labelClass = computed(() =>
   [
     'shrink-0 color-text-muted',
     props.colon && COLON_CLASS,
-  ],
-);
+  ]);
 </script>
 
 <template>

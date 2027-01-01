@@ -404,8 +404,7 @@ export const useTabbarStore = defineStore('core-tabbar', {
       const newIndex = affixTabs.findIndex((item) => equalTab(item, tab));
       // The source index of sortTabs also needs to be taken in the rendered order, otherwise the fixed tabs at the end of the original array will move other tabs
       const renderedIndex = this.getTabs.findIndex((item) =>
-        equalTab(item, tab),
-      );
+        equalTab(item, tab));
       // Reorder by swapping positions
       await this.sortTabs(renderedIndex, newIndex);
     },
@@ -556,8 +555,7 @@ export const useTabbarStore = defineStore('core-tabbar', {
       const newIndex = affixTabs.length;
       // The source index of sortTabs also needs to be taken in the rendered order, otherwise the fixed tabs at the end of the original array will move other tabs
       const renderedIndex = this.getTabs.findIndex((item) =>
-        equalTab(item, tab),
-      );
+        equalTab(item, tab));
       // Reorder by swapping positions
       await this.sortTabs(renderedIndex, newIndex);
     },

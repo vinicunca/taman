@@ -34,10 +34,10 @@ type TamanRoleName = TamanRoleRegistry extends { role: infer Role extends string
  */
 interface TamanAuthRegistry {}
 
-type TamanAuthOnly
-  = | 'guest'
-    | 'user'
-    | (TamanAuthRegistry extends { only: infer Only extends string } ? Only : never);
+type TamanAuthOnly =
+  | 'guest'
+  | 'user'
+  | (TamanAuthRegistry extends { only: infer Only extends string } ? Only : never);
 
 /**
  * Declarative auth gate for a route.
@@ -53,13 +53,13 @@ type TamanAuthOnly
  * - Any value added through `TamanAuthRegistry`: handled by the app's own
  *   route guard.
  */
-type AuthMiddlewareOptions
-  = | false
-    | {
-      only?: TamanAuthOnly;
-      redirectUserTo?: string;
-      redirectGuestTo?: string;
-    };
+type AuthMiddlewareOptions =
+  | false
+  | {
+    only?: TamanAuthOnly;
+    redirectUserTo?: string;
+    redirectGuestTo?: string;
+  };
 interface AppRouteMeta {
   /**
    * Active icon (menu/tab)

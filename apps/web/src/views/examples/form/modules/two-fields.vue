@@ -31,16 +31,14 @@ const typeError = computed(() =>
   typeValue.value
     ? undefined
     : props.issues?.find((issue) => issue.path[0] === 0 || issue.path.length === 0)
-      ?.message,
-);
+      ?.message);
 
 const phoneError = computed(() =>
   typeValue.value
     ? props.issues?.find(
       (issue) => issue.path[0] === 1 || issue.path.length === 0,
     )?.message
-    : undefined,
-);
+    : undefined);
 </script>
 
 <template>

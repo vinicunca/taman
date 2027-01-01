@@ -52,9 +52,9 @@ export function resolveAuthMetaFromMatched(
 type AuthAllowDecisionType = 'allow' | 'generateAccess';
 type AuthRedirectDecisionType = 'redirectAuthenticated' | 'redirectToLogin';
 
-export type AuthDecision
-  = | { type: AuthAllowDecisionType }
-    | { type: AuthRedirectDecisionType; target: string };
+export type AuthDecision =
+  | { type: AuthAllowDecisionType }
+  | { type: AuthRedirectDecisionType; target: string };
 
 /**
  * Pure decision function: given a route's auth meta and whether the visitor
@@ -65,11 +65,11 @@ export type AuthDecision
  */
 export function resolveAuthDecision(
   { authMeta, isAuthenticated, defaults }:
-  {
-    authMeta: AuthMiddlewareOptions | undefined;
-    isAuthenticated: boolean;
-    defaults: { guestTarget: string; userTarget: string };
-  },
+    {
+      authMeta: AuthMiddlewareOptions | undefined;
+      isAuthenticated: boolean;
+      defaults: { guestTarget: string; userTarget: string };
+    },
 ): AuthDecision {
   if (authMeta === false) {
     return { type: 'allow' };

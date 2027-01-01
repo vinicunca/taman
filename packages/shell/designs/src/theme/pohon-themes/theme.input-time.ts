@@ -9,7 +9,7 @@ export const themeInputTime = defuFn(
     slots: {
       root: () => undefined,
       base: () => 'group rounded-md inline-flex select-none transition-colors items-center relative',
-      segment: 'data-disabled:cursor-not-allowed data-disabled:opacity-75 text-center outline-hidden rounded-sm transition-colors data-[invalid]:color-error data-[placeholder]:color-text-dimmed data-[segment=literal]:color-text-muted',
+      segment: 'text-center outline-hidden rounded-sm transition-colors data-[invalid]:color-error data-[placeholder]:color-text-dimmed data-[segment=literal]:color-text-muted data-disabled:opacity-75 data-disabled:cursor-not-allowed',
       separatorIcon: 'color-text-muted shrink-0 size-4',
     },
     variants: {

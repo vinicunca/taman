@@ -10,7 +10,7 @@ export const themeInputTags = defuFn(
     slots: {
       root: (prev: string) => [prev, 'flex-wrap'],
       base: () => 'rounded-md transition-colors',
-      item: 'data-disabled:cursor-not-allowed data-disabled:opacity-75 color-text font-500 px-1.5 py-0.5 rounded-sm bg-background-elevated inline-flex gap-0.5 wrap-anywhere ring ring-ring-accented ring-inset items-center data-[state="active"]:bg-background-accented',
+      item: 'color-text font-500 px-1.5 py-0.5 rounded-sm bg-background-elevated inline-flex gap-0.5 wrap-anywhere ring ring-ring-accented ring-inset items-center data-[state="active"]:bg-background-accented data-disabled:opacity-75 data-disabled:cursor-not-allowed',
       itemText: '',
       itemDelete: 'color-text-dimmed rounded-xs inline-flex transition-colors items-center hover:color-text hover:bg-background-accented/75 disabled:pointer-events-none',
       itemDeleteIcon: 'shrink-0',

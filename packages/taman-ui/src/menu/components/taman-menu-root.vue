@@ -305,8 +305,7 @@ function openMenu(path: string, parentPaths: Array<string>) {
       parentPaths = activeParentPaths;
     }
     openedMenus.value = openedMenus.value.filter((path: string) =>
-      parentPaths.includes(path),
-    );
+      parentPaths.includes(path));
   }
   openedMenus.value.push(path);
   emit('open', path, parentPaths);

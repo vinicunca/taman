@@ -40,8 +40,7 @@ function usePreferences() {
 
   /** Effective layout (sidebar on mobile). */
   const layout = computed(() =>
-    isMobile.value ? 'sidebar-nav' : appPreferences.value.layout,
-  );
+    isMobile.value ? 'sidebar-nav' : appPreferences.value.layout);
 
   /** Whether the header navigation is shown. */
   const isShowHeaderNav = computed(() => {

@@ -63,8 +63,7 @@ function transformCalendarDateValue(
 
   if (Array.isArray(value)) {
     return value.map((item) =>
-      transformCalendarDateValue(item, phase, timeZone),
-    );
+      transformCalendarDateValue(item, phase, timeZone));
   }
 
   if (isPlainObject(value)) {

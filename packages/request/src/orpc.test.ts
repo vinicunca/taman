@@ -1,5 +1,6 @@
 // @vitest-environment node
 import type { ContractClient, RpcFetch } from './orpc';
+import { ResponseError } from '@orpc/client';
 import { oc } from '@orpc/contract';
 import { implement, ORPCError } from '@orpc/server';
 import { RPCHandler } from '@orpc/server/fetch';
@@ -37,8 +38,8 @@ const handler = new RPCHandler({
 
 function inProcessFetch() {
   const calls: Array<Request> = [];
-  const fetch: RpcFetch = async (request, init) => {
-    const merged = new Request(request, init);
+  const fetch: RpcFetch = async (url, init) => {
+    const merged = new Request(url, init);
     calls.push(merged);
     const { response } = await handler.handle(merged, { prefix: '/rpc', context: {} });
     return response ?? new Response(null, { status: 404 });
@@ -60,6 +61,20 @@ describe('createRpcClient', () => {
     expect(calls[0]?.url).toBe('http://api.test/rpc/todo/get');
     expect(calls[0]?.headers.get('x-app')).toBe('demo');
     expect(todo.createdAt).toBeInstanceOf(Date);
+  });
+
+  it('accepts an endpoint without an origin', async () => {
+    const urls: Array<string> = [];
+    const client = createRpcClient<Client>({
+      url: '/rpc',
+      fetch: (url, init) => {
+        urls.push(url);
+        return inProcessFetch().fetch(`http://api.test${url}`, init);
+      },
+    });
+
+    await client.todo.get({ id: '1' });
+    expect(urls).toEqual(['/rpc/todo/get']);
   });
 
   it('only sends credentials when configured', async () => {
@@ -89,10 +104,28 @@ describe('live retry policy', () => {
       error: new TypeError('Failed to fetch'),
     })).toBe(true);
     expect(shouldRetry({
-      error: new ORPCError('SERVICE_UNAVAILABLE', { status: 503 }),
+      error: new ORPCError('SERVICE_UNAVAILABLE'),
     })).toBe(true);
     expect(shouldRetry({
       error: new ORPCError('UNAUTHORIZED'),
+    })).toBe(false);
+  });
+
+  it('goes by the response status when there is one', () => {
+    const withStatus = (status: number) => new ResponseError({
+      response: { status, headers: {}, body: undefined },
+    });
+
+    expect(shouldRetry({
+      error: withStatus(502),
+    })).toBe(true);
+    expect(shouldRetry({
+      error: withStatus(404),
+    })).toBe(false);
+    expect(shouldRetry({
+      error: new ORPCError('CUSTOM', {
+        cause: withStatus(400),
+      }),
     })).toBe(false);
   });
 });

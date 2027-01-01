@@ -28,8 +28,7 @@ const active = computed(() => props.path === rootMenu?.activePath);
 const menuIcon = computed(() =>
   active.value
     ? props.activeIcon || props.icon
-    : props.icon,
-);
+    : props.icon);
 
 const item: MenuItemRegistered = reactive({
   active,

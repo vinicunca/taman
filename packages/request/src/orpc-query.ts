@@ -9,7 +9,7 @@ export interface RpcQueryUtilsOptions {
 
 /**
  * TanStack Query helpers (`queryOptions`, `mutationOptions`,
- * `experimental_liveOptions`, `key()` …) for any TanStack framework adapter.
+ * `liveOptions`, `key()` …) for any TanStack framework adapter.
  */
 export function createRpcQueryUtils<TClient extends NestedClient<any>>(
   client: TClient,

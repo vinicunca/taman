@@ -26,8 +26,7 @@ export function useMenuExtra(useRootMenus?: ComputedRef<Array<TamanMenuRecordRaw
   const parentLevel = computed(() =>
     preferences.app.layout === 'header-mixed-nav'
       ? 1
-      : 0,
-  );
+      : 0);
 
   /**
    * Handles mixed menu selection

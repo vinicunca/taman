@@ -31,8 +31,7 @@ const resolvedItems = computed<Array<TamanDescriptionsItemType>>(() => {
 
 const mergedColumn = computed(() => resolveColumn(props.column, screens.value));
 const mergedItems = computed(() =>
-  normalizeItems(resolvedItems.value, screens.value),
-);
+  normalizeItems(resolvedItems.value, screens.value));
 const rows = computed(() => calcRows(mergedItems.value, mergedColumn.value));
 
 const hasHeader = computed(
@@ -44,8 +43,7 @@ const tableClass = computed(() =>
     'w-full table-auto border-collapse text-sm',
     // Non-bordered mode: Remove bottom padding of the last row
     !props.bordered && '[&>tbody>tr:last-child>td]:pb-0',
-  ],
-);
+  ]);
 </script>
 
 <template>

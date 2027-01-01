@@ -93,8 +93,7 @@ const schemaPatches = [false, true].map((disabled) =>
   Array.from({ length: FIELD_COUNT }, (_, index) => ({
     componentProps: { disabled },
     fieldName: `field${index}`,
-  })),
-);
+  })));
 let batchIteration = 0;
 let dependencyIteration = 0;
 let fieldIteration = 0;

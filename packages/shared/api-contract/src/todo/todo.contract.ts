@@ -1,4 +1,4 @@
-import { eventIterator, oc } from '@orpc/contract';
+import { asyncIteratorObject, oc } from '@orpc/contract';
 import {
   todoCreateInput,
   todoEventSchema,
@@ -20,5 +20,5 @@ export const todoContract = {
   update: withNotFound.input(todoUpdateInput).output(todoSchema),
   remove: withNotFound.input(todoIdInput).output(todoIdInput),
   /** Streams changes in the caller's active organization. */
-  live: oc.output(eventIterator(todoEventSchema)),
+  live: oc.output(asyncIteratorObject(todoEventSchema)),
 };

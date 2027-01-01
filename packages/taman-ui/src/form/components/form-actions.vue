@@ -50,8 +50,7 @@ const isFormDisabled = computed(() => Boolean(unref(rootProps).disabled));
 // Toggle visibility is derived, not configured: it appears only when at
 // least one top-level schema entry opts in via `collapsed: true`.
 const hasCollapsibleFields = computed(() =>
-  (unref(rootProps).schema ?? []).some((schema) => schema.collapsed === true),
-);
+  (unref(rootProps).schema ?? []).some((schema) => schema.collapsed === true));
 
 async function handleSubmit(event: Event) {
   event?.preventDefault();

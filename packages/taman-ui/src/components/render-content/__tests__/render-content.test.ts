@@ -36,8 +36,7 @@ describe('tamanRenderContent', () => {
 
   it('splits a string into paragraphs when renderBr is set', () => {
     const host = mount(() =>
-      h(TamanRenderContent, { content: 'one\ntwo', renderBr: true }),
-    );
+      h(TamanRenderContent, { content: 'one\ntwo', renderBr: true }));
     expect(host.innerHTML).toBe('<p>one</p><p>two</p>');
   });
 
@@ -46,8 +45,7 @@ describe('tamanRenderContent', () => {
     const host = mount(() =>
       h(TamanRenderContent, {
         content: () => h('span', label.value),
-      }),
-    );
+      }));
     expect(host.innerHTML).toBe('<span>first</span>');
 
     label.value = 'second';
@@ -66,8 +64,7 @@ describe('tamanRenderContent', () => {
     });
 
     const host = mount(() =>
-      h(TamanRenderContent, { content: Child, title: 'tip' }),
-    );
+      h(TamanRenderContent, { content: Child, title: 'tip' }));
     expect(host.querySelector('span')?.dataset.attrs).toBe('title');
   });
 
@@ -77,8 +74,7 @@ describe('tamanRenderContent', () => {
       h('div', [
         h(TamanRenderContent, { content: shared }),
         h(TamanRenderContent, { content: shared }),
-      ]),
-    );
+      ]));
     expect(host.querySelectorAll('b')).toHaveLength(2);
   });
 });

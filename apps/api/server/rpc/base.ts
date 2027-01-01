@@ -11,6 +11,14 @@ export interface RpcInitialContext {
   event: H3Event;
 }
 
+const implementer = implement(contract).$context<RpcInitialContext>();
+
+/**
+ * Assembles the root router. Not `os.router`: that would wrap every procedure
+ * in the `os` middleware a second time, since oRPC 2 no longer deduplicates it.
+ */
+export const createRouter = implementer.router;
+
 /**
  * Every procedure starts here. oRPC turns anything that is not an
  * `ORPCError` into an opaque INTERNAL_SERVER_ERROR, so this is the one place
@@ -18,8 +26,6 @@ export interface RpcInitialContext {
  * console.error) and gives a database outage the same 503 meaning it has on
  * the REST side (`errors/error.db.ts`).
  */
-const implementer = implement(contract).$context<RpcInitialContext>();
-
 export const os = implementer.use(async ({ next }) => {
   try {
     return await next();

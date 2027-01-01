@@ -16,8 +16,7 @@ const props = withDefaults(
 
 const timezoneRef = ref<string | undefined>();
 const timezoneOptions = computed(() =>
-  getTimezoneOptions(preferences.app.locale),
-);
+  getTimezoneOptions(preferences.app.locale));
 
 const [DialogTimezone, dialogTimezoneApi] = useTamanDialog({
   fullscreenButton: false,

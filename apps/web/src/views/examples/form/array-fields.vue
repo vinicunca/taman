@@ -50,8 +50,7 @@ function decodeArrayFormValues(
 
 const submitValues = ref<Partial<ArraySubmitValues>>({});
 const formattedSubmitValues = computed(() =>
-  JSON.stringify(submitValues.value, null, 2),
-);
+  JSON.stringify(submitValues.value, null, 2));
 const outputClass = [
   'bg-background-muted',
   'color-text-muted',
