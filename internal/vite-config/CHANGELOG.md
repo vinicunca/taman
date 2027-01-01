@@ -1,5 +1,11 @@
 # @vinicunca/vite-config
 
+## 1.0.2
+
+### Patch Changes
+
+- Update dependencies, including `html-minifier-terser` 8 and `vite-plugin-pwa` 2.
+
 ## 1.0.1
 
 ### Patch Changes

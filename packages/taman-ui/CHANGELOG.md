@@ -1,5 +1,13 @@
 # @vinicunca/taman-ui
 
+## 0.6.2
+
+### Patch Changes
+
+- Update dependencies, including `akar` 2.4.
+- Updated dependencies
+  - @vinicunca/taman-core@0.1.4
+
 ## 0.6.1
 
 ### Patch Changes

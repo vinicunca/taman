@@ -1,5 +1,11 @@
 # @vinicunca/taman-core
 
+## 0.1.4
+
+### Patch Changes
+
+- Update dependencies, including `akar` 2.4.
+
 ## 0.1.3
 
 ### Patch Changes
