@@ -12,16 +12,16 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    PApp: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/App.vue')['default']
-    PButton: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Button.vue')['default']
-    PCheckbox: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Checkbox.vue')['default']
-    PDropdownMenu: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/DropdownMenu.vue')['default']
-    PIcon: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/vue/components/Icon.vue')['default']
-    PInput: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Input.vue')['default']
-    PSelect: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Select.vue')['default']
-    PSlider: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Slider.vue')['default']
-    PStepper: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Stepper.vue')['default']
-    PSwitch: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Switch.vue')['default']
+    PApp: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/App.vue')['default']
+    PButton: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Button.vue')['default']
+    PCheckbox: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Checkbox.vue')['default']
+    PDropdownMenu: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/DropdownMenu.vue')['default']
+    PIcon: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/vue/components/Icon.vue')['default']
+    PInput: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Input.vue')['default']
+    PSelect: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Select.vue')['default']
+    PSlider: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Slider.vue')['default']
+    PStepper: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Stepper.vue')['default']
+    PSwitch: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Switch.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
   }
@@ -29,16 +29,16 @@ declare module 'vue' {
 
 // For TSX support
 declare global {
-  const PApp: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/App.vue')['default']
-  const PButton: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Button.vue')['default']
-  const PCheckbox: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Checkbox.vue')['default']
-  const PDropdownMenu: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/DropdownMenu.vue')['default']
-  const PIcon: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/vue/components/Icon.vue')['default']
-  const PInput: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Input.vue')['default']
-  const PSelect: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Select.vue')['default']
-  const PSlider: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Slider.vue')['default']
-  const PStepper: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Stepper.vue')['default']
-  const PSwitch: typeof import('./../../node_modules/.pnpm/pohon-ui@2.9.0_62b887e27d576cd82131aee86b386556/node_modules/pohon-ui/dist/runtime/components/Switch.vue')['default']
+  const PApp: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/App.vue')['default']
+  const PButton: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Button.vue')['default']
+  const PCheckbox: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Checkbox.vue')['default']
+  const PDropdownMenu: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/DropdownMenu.vue')['default']
+  const PIcon: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/vue/components/Icon.vue')['default']
+  const PInput: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Input.vue')['default']
+  const PSelect: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Select.vue')['default']
+  const PSlider: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Slider.vue')['default']
+  const PStepper: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Stepper.vue')['default']
+  const PSwitch: typeof import('./../../node_modules/.pnpm/pohon-ui@2.10.0_68f23a3a49250e5bbf95e4d36e814820/node_modules/pohon-ui/dist/runtime/components/Switch.vue')['default']
   const RouterLink: typeof import('vue-router')['RouterLink']
   const RouterView: typeof import('vue-router')['RouterView']
 }
